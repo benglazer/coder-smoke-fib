@@ -1,0 +1,17 @@
+name: ci
+on: pull_request
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: assert fib
+        run: |
+          python - <<'PY'
+          from fib import fib
+          assert [fib(i) for i in range(7)] == [0, 1, 1, 2, 3, 5, 8], [fib(i) for i in range(7)]
+          print("fib OK")
+          PY
